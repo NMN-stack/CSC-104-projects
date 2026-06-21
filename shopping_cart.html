@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Shopping Cart</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; }
+    button { padding: 6px 12px; cursor: pointer; }
+    .add-btn { background: green; color: white; border: none; }
+    .remove-btn { background: red; color: white; border: none; }
+    #cart { margin-top: 20px; border-top: 2px solid black; padding-top: 10px; }
+    .cart-item { display: flex; justify-content: space-between; margin: 8px 0; }
+    #total { font-weight: bold; font-size: 1.2em; }
+  </style>
+</head>
+<body>
+
+<h1>Our Products</h1>
+<div id="productList"></div>
+
+<div id="cart">
+  <h2>Shopping Cart</h2>
+  <div id="cartItems"></div>
+  <p id="total">Total: $0.00</p>
+</div>
+
+<script>
+  let products = [
+    { name: "Laptop",     price: 999.99 },
+    { name: "Phone",      price: 499.99 },
+    { name: "Headphones", price: 79.99  },
+    { name: "Keyboard",   price: 49.99  },
+    { name: "Mouse",      price: 29.99  },
+  ];
+
+  let productList = document.getElementById("productList");
+
+  for (let i = 0; i < products.length; i++) {
+    let product = products[i];
+    let div = document.createElement("div");
+    div.style.marginBottom = "10px";
+    div.innerHTML = product.name + " — $" + product.price.toFixed(2) +
+        " <button class='add-btn' onclick='addToCart(\"" +
+        product.name + "\"," + product.price + ")'>Add to Cart</button>";
+    productList.appendChild(div);
+  }
+
+  function addToCart(name, price) {
+    let cartItems = document.getElementById("cartItems");
+    let row = document.createElement("div");
+    row.className = "cart-item";
+    row.setAttribute("data-price", price);
+    row.innerHTML = name + " — $" + price.toFixed(2) +
+        " <button class='remove-btn' onclick='removeItem(this)'>Remove</button>";
+    cartItems.appendChild(row);
+    updateTotal();
+  }
+
+  function removeItem(button) {
+    let row = button.parentElement;
+    row.remove();
+    updateTotal();
+  }
+
+  function updateTotal() {
+    let allItems = document.querySelectorAll(".cart-item");
+    let total = 0;
+    for (let i = 0; i < allItems.length; i++) {
+      total = total + parseFloat(allItems[i].getAttribute("data-price"));
+    }
+    document.getElementById("total").textContent = "Total: $" + total.toFixed(2);
+  }
+</script>
+</body>
+</html>

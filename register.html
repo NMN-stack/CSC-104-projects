@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Registration Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 450px; margin: 60px auto; }
+    h1 { color: #1a237e; }
+    .field { margin-bottom: 20px; }
+    label { display: block; font-weight: bold; margin-bottom: 4px; }
+    input { width: 100%; padding: 10px; font-size: 1em;
+            border: 2px solid #ccc; border-radius: 6px;
+            box-sizing: border-box; }
+    .hint { font-size: 0.82em; color: grey; margin-top: 3px; }
+    .feedback { font-size: 0.95em; font-weight: bold; margin-top: 4px; }
+    .valid   { color: green; }
+    .invalid { color: red; }
+    button { width: 100%; padding: 12px; background: #1a237e;
+             color: white; border: none; border-radius: 6px;
+             font-size: 1em; cursor: pointer; }
+    button:disabled { background: grey; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+<h1>Register</h1>
+
+<!-- Username Field -->
+<div class="field">
+  <label>Username</label>
+  <input type="text" id="username" placeholder="e.g. john123"/>
+  <p class="hint">Letters and numbers only, 5–15 characters</p>
+  <p class="feedback" id="fb-username"></p>
+</div>
+
+<!-- Password Field -->
+<div class="field">
+  <label>Password</label>
+  <input type="password" id="password" placeholder="Min 8 characters"/>
+  <p class="hint">Min 8 chars, 1 uppercase, 1 number, 1 special character</p>
+  <p class="feedback" id="fb-password"></p>
+</div>
+
+<!-- Phone Field -->
+<div class="field">
+  <label>Nigerian Phone Number</label>
+  <input type="text" id="phone" placeholder="+2348012345678"/>
+  <p class="hint">Must start with +234 followed by 10 digits</p>
+  <p class="feedback" id="fb-phone"></p>
+</div>
+
+<button id="submitBtn" disabled>Register</button>
+
+<script>
+
+  // Step 1 — Define the regex patterns for each field
+
+  // Username: only letters and numbers, between 5 and 15 characters
+  let usernameRegex = /^[a-zA-Z0-9]{5,15}$/;
+
+  // Password: at least 8 chars, 1 uppercase, 1 number, 1 special character
+  let passwordRegex = /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/;
+
+  // Phone: must start with +234 then exactly 10 digits
+  let phoneRegex = /^(\+234)\d{10}$/;
+
+  // Step 2 — Track which fields are valid
+  let usernameValid = false;
+  let passwordValid = false;
+  let phoneValid    = false;
+
+  // Step 3 — Check username as user types
+  document.getElementById("username").addEventListener("input", function() {
+    let value    = this.value;
+    let feedback = document.getElementById("fb-username");
+
+    if (usernameRegex.test(value)) {
+      feedback.textContent = "✓ Username looks good!";
+      feedback.className   = "feedback valid";
+      usernameValid        = true;
+    } else {
+      feedback.textContent = "✗ 5-15 letters and numbers only";
+      feedback.className   = "feedback invalid";
+      usernameValid        = false;
+    }
+    checkAllValid();
+  });
+
+  // Step 4 — Check password as user types
+  document.getElementById("password").addEventListener("input", function() {
+    let value    = this.value;
+    let feedback = document.getElementById("fb-password");
+
+    if (passwordRegex.test(value)) {
+      feedback.textContent = "✓ Strong password!";
+      feedback.className   = "feedback valid";
+      passwordValid        = true;
+    } else {
+      feedback.textContent = "✗ Need uppercase, number and special character";
+      feedback.className   = "feedback invalid";
+      passwordValid        = false;
+    }
+    checkAllValid();
+  });
+
+  // Step 5 — Check phone number as user types
+  document.getElementById("phone").addEventListener("input", function() {
+    let value    = this.value;
+    let feedback = document.getElementById("fb-phone");
+
+    if (phoneRegex.test(value)) {
+      feedback.textContent = "✓ Valid Nigerian number!";
+      feedback.className   = "feedback valid";
+      phoneValid           = true;
+    } else {
+      feedback.textContent = "✗ Must be +234 followed by 10 digits";
+      feedback.className   = "feedback invalid";
+      phoneValid           = false;
+    }
+    checkAllValid();
+  });
+
+  // Step 6 — Enable submit button only when ALL fields are valid
+  function checkAllValid() {
+    let submitBtn = document.getElementById("submitBtn");
+    if (usernameValid && passwordValid && phoneValid) {
+      submitBtn.disabled = false;
+    } else {
+      submitBtn.disabled = true;
+    }
+  }
+
+  // Step 7 — Handle form submission
+  document.getElementById("submitBtn").addEventListener("click", function() {
+    alert("Registration successful!");
+  });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>JS Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 500px;
+           margin: 60px auto; text-align: center; transition: background 0.3s; }
+    h2 { color: #1a237e; }
+    .option { display: block; width: 100%; padding: 10px;
+              margin: 8px 0; font-size: 1em; cursor: pointer;
+              border: 2px solid #3949ab; border-radius: 6px;
+              background: white; }
+    .option:hover { background: #e8eaf6; }
+    #feedback { font-size: 1.1em; font-weight: bold; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<h2 id="questionText">Loading...</h2>
+<div id="optionsBox"></div>
+<p id="feedback"></p>
+<div id="result"></div>
+
+<script>
+
+  // All 4 questions stored in an array of objects
+  let questions = [
+    {
+      question: "What does DOM stand for?",
+      options: ["Document Object Model", "Data Object Method",
+                "Dynamic Output Module", "Document Order Map"],
+      answer: "Document Object Model"
+    },
+    {
+      question: "Which method returns the FIRST matching element?",
+      options: ["querySelectorAll", "getElementsByTagName",
+                "querySelector", "getElementById"],
+      answer: "querySelector"
+    },
+    {
+      question: "Which keyword creates a child class?",
+      options: ["inherit", "super", "extends", "class"],
+      answer: "extends"
+    },
+    {
+      question: "What does JSON.parse() do?",
+      options: ["Converts object to string", "Validates JSON",
+                "Converts JSON string to object", "Sends data to server"],
+      answer: "Converts JSON string to object"
+    }
+  ];
+
+  // Keep track of which question we're on and the score
+  let currentQuestion = 0;
+  let score = 0;
+
+  // Show the current question
+  function showQuestion() {
+    // Reset background and feedback
+    document.body.style.background = "white";
+    document.getElementById("feedback").textContent = "";
+
+    // Get the current question object
+    let q = questions[currentQuestion];
+
+    // Show the question text
+    document.getElementById("questionText").textContent =
+        "Q" + (currentQuestion + 1) + ": " + q.question;
+
+    // Clear old options and create new buttons
+    let optionsBox = document.getElementById("optionsBox");
+    optionsBox.innerHTML = "";
+
+    for (let i = 0; i < q.options.length; i++) {
+      let btn = document.createElement("button");
+      btn.className = "option";
+      btn.textContent = q.options[i];
+      btn.onclick = function() { checkAnswer(q.options[i]); };
+      optionsBox.appendChild(btn);
+    }
+  }
+
+  // Check if the selected answer is correct
+  function checkAnswer(selected) {
+    // Disable all buttons so user can't click again
+    let allButtons = document.querySelectorAll(".option");
+    for (let i = 0; i < allButtons.length; i++) {
+      allButtons[i].disabled = true;
+    }
+
+    let correctAnswer = questions[currentQuestion].answer;
+
+    if (selected === correctAnswer) {
+      score = score + 1;
+      document.body.style.background = "#a5d6a7"; // green
+      document.getElementById("feedback").textContent = "Correct! ✓";
+      document.getElementById("feedback").style.color = "green";
+    } else {
+      document.body.style.background = "#ef9a9a"; // red
+      document.getElementById("feedback").textContent =
+          "Wrong! Answer: " + correctAnswer;
+      document.getElementById("feedback").style.color = "red";
+    }
+
+    // Wait 1.5 seconds then go to next question
+    setTimeout(function() {
+      currentQuestion = currentQuestion + 1;
+      if (currentQuestion < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }, 1500);
+  }
+
+  // Show the final score and grade
+  function showResult() {
+    document.getElementById("questionText").textContent = "Quiz Complete!";
+    document.getElementById("optionsBox").innerHTML = "";
+    document.getElementById("feedback").textContent = "";
+    document.body.style.background = "white";
+
+    let percentage = (score / questions.length) * 100;
+    let grade = "";
+
+    if (percentage >= 75) {
+      grade = "Excellent! 🎉";
+    } else if (percentage >= 50) {
+      grade = "Good job! 👍";
+    } else {
+      grade = "Keep practising! 💪";
+    }
+
+    document.getElementById("result").innerHTML =
+        "<h2>Your Score: " + score + " out of " + questions.length + "</h2>" +
+        "<h3>" + grade + "</h3>";
+  }
+
+  // Start the quiz when page loads
+  showQuestion();
+
+</script>
+</body>
+</html>

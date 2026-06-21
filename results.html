@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Student Results</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; }
+    h1 { color: #1a237e; }
+    h2 { color: #283593; margin-top: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th { background: #3949ab; color: white; padding: 10px; text-align: left; }
+    td { padding: 9px 10px; border-bottom: 1px solid #ddd; }
+    tr:nth-child(even) { background: #f3f4ff; }
+    .pass { color: green; font-weight: bold; }
+    .fail { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<h1>Student Results</h1>
+<div id="output"></div>
+
+<script>
+
+  // Step 1 — The JSON string we need to parse
+  let schoolData = '{"classA":[' +
+    '{"name":"Amara",  "CSC101":72,"CSC102":55,"CSC103":68},' +
+    '{"name":"Chidi",  "CSC101":40,"CSC102":48,"CSC103":35},' +
+    '{"name":"Ngozi",  "CSC101":85,"CSC102":90,"CSC103":78},' +
+    '{"name":"Emeka",  "CSC101":60,"CSC102":52,"CSC103":44}],' +
+  '"classB":[' +
+    '{"name":"Fatima",  "CSC101":91,"CSC102":88,"CSC103":95},' +
+    '{"name":"Tunde",   "CSC101":30,"CSC102":45,"CSC103":50},' +
+    '{"name":"Blessing","CSC101":77,"CSC102":63,"CSC103":70},' +
+    '{"name":"Seun",    "CSC101":55,"CSC102":49,"CSC103":58}]}';
+
+  // Step 2 — Convert the JSON string into a JavaScript object
+  let data = JSON.parse(schoolData);
+
+  // Step 3 — Build a table for one class
+  function buildTable(className, students) {
+
+    // Start the table with a heading and header row
+    let html = "<h2>" + className + "</h2>";
+    html = html + "<table>";
+    html = html + "<tr><th>Name</th><th>Average</th><th>Status</th></tr>";
+
+    // Loop through every student
+    for (let i = 0; i < students.length; i++) {
+      let student = students[i];
+
+      // Calculate average of the 3 subjects
+      let total   = student.CSC101 + student.CSC102 + student.CSC103;
+      let average = total / 3;
+      let rounded = average.toFixed(1);
+
+      // Decide if they passed or failed
+      let status = "";
+      if (average >= 50) {
+        status = "<span class='pass'>Pass</span>";
+      } else {
+        status = "<span class='fail'>Fail</span>";
+      }
+
+      // Add a row for this student
+      html = html + "<tr>";
+      html = html + "<td>" + student.name + "</td>";
+      html = html + "<td>" + rounded + "</td>";
+      html = html + "<td>" + status + "</td>";
+      html = html + "</tr>";
+    }
+
+    html = html + "</table>";
+    return html;
+  }
+
+  // Step 4 — Build both tables and inject into the page
+  let output = "";
+  output = output + buildTable("Class A", data.classA);
+  output = output + buildTable("Class B", data.classB);
+
+  document.getElementById("output").innerHTML = output;
+
+</script>
+</body>
+</html>
